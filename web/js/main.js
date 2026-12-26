@@ -71,6 +71,7 @@ function loadRoom(id, side, keep = {}) {
   }
   const prevZone = G ? G.def.zone : 0;
   G = {
+    stride: 0, landT: 0, shotUp: false,
     def, room, p, items, boss, tilesCv: renderTiles(def, tiles),
     enemies: boss ? [] : def.enemies.map((e) => makeEnemy(e, def.zone)),
     shots: [], eshots: [], fx: [], inv: keep.inv || 0, hp: keep.hp ?? S.maxHp, cd: 0,
@@ -169,7 +170,12 @@ function stepPlay(inp) {
   const pi = physInput(inp);
   pi.downP = inp.downP;
   const wasGround = p.onGround, wasDouble = p.doubleUsed, wasIn = p.inWater;
+  const xBefore = p.x, yBefore = p.y;
   step(G.room, p, pi, ab, DT, ev);
+  // 움직인 거리만 발을 바꾼다. 플레이 전용 상태라 메뉴와 지도에서는 멈춘다.
+  const stride = p.cling ? Math.abs(p.y - yBefore) : p.onGround ? Math.abs(p.x - xBefore) : 0;
+  G.stride = (G.stride + stride * Math.PI / 15) % (2 * Math.PI);
+  G.landT = !wasGround && p.onGround ? 0.15 : Math.max(0, G.landT - DT);
   if (!wasGround && p.onGround) burst(p.x + 5, p.y + p.h, 'rgba(220,210,190,.8)', 3, 30);
   if (inp.jumpP) { if (wasGround && !p.onGround) sfx.jump(); else if (!wasDouble && p.doubleUsed) { sfx.djump(); burst(p.x + 5, p.y + p.h, '#ffffff', 6, 60); } }
   if (p.inWater !== wasIn) sfx.splash();
@@ -198,6 +204,7 @@ function stepPlay(inp) {
     G.cd = 0.16;
     const fire = !!ab.fire;
     const up = inp.up && !inp.left && !inp.right;
+    G.shotUp = up;
     const sx = p.x + p.w / 2, sy = p.y + 9;
     G.shots.push({ x: sx, y: sy, vx: up ? 0 : p.facing * 330, vy: up ? -330 : 0, life: 0.75, dmg: 1 + S.shot * 0.5, fire });
     fire ? sfx.fire() : sfx.shoot();
@@ -318,7 +325,7 @@ function draw() {
   for (const it of G.items) drawItem(ctx, it, clock, it.kind === 'ability' ? ABIL[it.id].color : it.kind === 'key' ? KEY_ITEM.color : it.kind === 'heart' ? '#ffd86b' : null);
   for (const e of G.enemies) drawEnemy(ctx, e, clock, def.zone);
   if (G.boss && !G.boss.dead && G.locked) drawBoss(ctx, G.boss, clock);
-  drawPlayer(ctx, G.p, clock, nAb(), G.inv);
+  drawPlayer(ctx, G.p, S.time, nAb(), G.inv, G);
   for (const s of G.shots) { ctx.fillStyle = s.fire ? '#ff9a4a' : '#fff3a0'; ctx.fillRect(s.x - 3, s.y - 2, 6, 4); ctx.fillStyle = '#fff'; ctx.fillRect(s.x - 1, s.y - 1, 2, 2); }
   for (const s of G.eshots) { ctx.fillStyle = s.fire ? '#ff7a3a' : s.star ? '#ffd86b' : s.leaf ? '#cfeee6' : '#ff5d8a'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill(); }
   drawWater(ctx, G.room.tiles, clock);
@@ -344,7 +351,14 @@ function drawHud() {
   ctx.fillText(`별빛 ${S.shot + 1}`, 8, S.maxHp > 12 ? 34 : 26);
   let x = 52;
   const ay = S.maxHp > 12 ? 30 : 22;
-  for (const a of ABILITIES) { if (!S.ab[a.id]) continue; ctx.fillStyle = a.color; ctx.beginPath(); ctx.arc(x, ay, 3.5, 0, 7); ctx.fill(); x += 10; }
+  for (const a of ABILITIES) {
+    if (!S.ab[a.id]) continue;
+    const spent = (a.id === 'dash' && G.p.dashUsed) || (a.id === 'double' && G.p.doubleUsed);
+    ctx.beginPath(); ctx.arc(x, ay, 3.5, 0, 7);
+    if (spent) { ctx.strokeStyle = a.color; ctx.lineWidth = 1.3; ctx.stroke(); }
+    else { ctx.fillStyle = a.color; ctx.fill(); }
+    x += 10;
+  }
   if (S.key) { ctx.fillStyle = KEY_ITEM.color; ctx.fillRect(x - 3, ay - 4, 6, 8); }
   if (G.banner > 0) {
     ctx.globalAlpha = Math.min(1, G.banner);
