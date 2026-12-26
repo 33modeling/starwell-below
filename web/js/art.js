@@ -75,29 +75,71 @@ export function drawWater(ctx, tiles, t) {
 }
 
 // 주인공 '모아': 흙으로 빚은 꼬마. 머리에 새싹, 목도리 색은 가진 능력 수에 따라 바뀐다.
-export function drawPlayer(ctx, p, t, nAb, inv) {
-  if (inv > 0 && Math.floor(t * 20) % 2) return;
-  const x = Math.round(p.x), y = Math.round(p.y);
-  const f = p.facing;
-  ctx.save();
-  ctx.translate(x + p.w / 2, y);
-  if (f < 0) ctx.scale(-1, 1);
-  const run = p.onGround && Math.abs(p.vx) > 10 ? Math.sin(t * 18) : 0;
-  const squash = p.onGround ? 0 : p.vy < 0 ? -1 : 1;
-  // 다리
-  ctx.fillStyle = '#8a5a3a';
-  ctx.fillRect(-4, 17, 3, 5 - (run > 0 ? 1 : 0)); ctx.fillRect(1, 17, 3, 5 - (run < 0 ? 1 : 0));
-  // 몸
-  ctx.fillStyle = '#c98a5a'; ctx.fillRect(-5, 9 + squash * 0.5, 10, 9);
+export function playerPose(p, t, inv, motion) {
+  const mode = p.dashT > 0 ? 'dash' : p.pounding ? 'pound' : p.inWater ? 'swim'
+    : p.cling ? 'climb' : !p.onGround ? (p.vy < 0 ? 'rise' : 'fall')
+      : Math.abs(p.vx) > 10 ? 'run' : 'idle';
+  const step = mode === 'run' || mode === 'climb' ? Math.sin(motion.stride)
+    : mode === 'swim' ? Math.sin(t * 10) : 0;
+  const land = p.onGround ? Math.sin(Math.PI * motion.landT / 0.15) : 0;
+  const fire = Math.max(0, motion.cd / 0.16);
+  const hit = Math.max(0, (inv - 0.87) / 0.23);
+  const lift = mode === 'idle' ? 0.45 * Math.sin(t * 3.2) : -Math.abs(step);
+  const lean = mode === 'dash' ? 4 : mode === 'run' ? 1.3 : mode === 'swim' ? 2 : 0;
+  return { mode, step, land, fire, hit, torsoY: lift + 3 * land + hit, lean: lean - 2.5 * hit - fire };
+}
+
+export function drawPlayer(ctx, p, t, nAb, inv, motion = { stride: 0, landT: 0, cd: 0 }) {
+  const { mode, step, land, fire, hit, torsoY, lean } = playerPose(p, t, inv, motion);
   const scarf = ['#b8b0a0', '#8fd16a', '#e6f2ff', '#ffffff', '#7fd8ff', '#c9c9d6', '#ff9a4a'][Math.min(6, nAb)];
-  ctx.fillStyle = scarf; ctx.fillRect(-5, 9, 10, 2); ctx.fillRect(-8 - (p.dashT > 0 ? 4 : 0), 9 + Math.sin(t * 9) * 1, 4 + (p.dashT > 0 ? 4 : 0), 2);
-  // 머리
+  const climb = mode === 'climb', swim = mode === 'swim', dash = mode === 'dash';
+  const airborne = mode === 'rise' || mode === 'fall';
+  ctx.save(); ctx.translate(Math.round(p.x) + p.w / 2, Math.round(p.y)); ctx.scale(p.facing, 1);
+  if (inv > 0 && Math.floor(t * 20) % 2) ctx.globalAlpha *= 0.52;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  function limb(x, y, jointX, jointY, tipX, tipY, col) {
+    ctx.strokeStyle = col; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(jointX, jointY); ctx.lineTo(tipX, tipY); ctx.stroke();
+  }
+  // 무릎을 접어 착지 충격을 흡수한다. 발바닥은 판정 상자의 아래 끝을 따른다.
+  for (const side of [-1, 1]) {
+    let x = side * (2.5 + land), y = p.h - 1.5;
+    if (mode === 'run') { x = side * (1.4 + 4.5 * step); y -= 3.5 * Math.max(0, side * Math.cos(motion.stride)); }
+    if (airborne) { x = side * 4; y -= (side > 0) === (mode === 'rise') ? 4 : 1; }
+    if (swim || dash) { x = side * 2 - 4; y = 18 + side * (swim ? step * 2.4 : 1); }
+    if (climb) { x = 4; y -= 2 + side * step * 3; }
+    const col = side < 0 ? '#7b4833' : '#a2653e';
+    limb(side * 2, 15 + torsoY, (x + side * 2) / 2 + 2 + land, 17 + torsoY, x, y, col);
+    ctx.fillStyle = col; ctx.fillRect(x - 1, y - 1.5, 4, 3);
+  }
+  ctx.translate(lean, torsoY);
+  const wave = Math.sin(t * 10) * 1.3;
+  ctx.strokeStyle = scarf; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(-3, 10); ctx.quadraticCurveTo(-7, 11 + wave, dash ? -14 : -9, 10 - wave - step * 2); ctx.stroke();
+  ctx.fillStyle = '#c98a5a'; ctx.beginPath(); ctx.roundRect(-5 - lean * 0.5, 9, 10, 9, 2); ctx.fill();
+  ctx.fillStyle = scarf; ctx.fillRect(-5, 9, 10, 2.3);
+  for (const side of [-1, 1]) {
+    let x = side * (5.5 - step * 3), y = 15 - Math.abs(step);
+    if (dash || mode === 'rise') { x = side * 7 - 1; y = 12 + side * 2; }
+    if (mode === 'fall' || hit > 0) { x = side * 7; y = 7; }
+    if (swim) { x = side * 7 * Math.cos(t * 5); y = 12 + 4 * side * Math.sin(t * 5); }
+    if (climb) { x = 5; y = 8 + 4 * step * side; }
+    if (side > 0 && fire > 0) {
+      x = motion.shotUp ? 6 : 10 - 2 * fire; y = motion.shotUp ? 3 + 2 * fire : 10;
+    }
+    limb(side * 3 - lean * 0.4, 12, 0.7 * x, 13, x, y, side > 0 ? '#dda36f' : '#9f6242');
+    if (climb || (side > 0 && fire > 0)) {
+      ctx.fillStyle = fire > 0 && side > 0 ? '#fff3a0' : '#8fd16a'; ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+    }
+  }
   ctx.fillStyle = '#d99a68'; ctx.beginPath(); ctx.arc(0, 5, 6, 0, 7); ctx.fill();
-  ctx.fillStyle = '#2a1a10'; ctx.fillRect(1, 3, 2, 3); ctx.fillRect(-2, 3, 1, 3);
-  // 새싹
+  ctx.fillStyle = '#2a1a10';
+  const blink = t % 4 > 3.87 || hit > 0.3, eyesY = fire && motion.shotUp ? 2 : 3;
+  ctx.fillRect(1, eyesY, 2, blink ? 1 : 3); ctx.fillRect(-2, eyesY, 1, blink ? 1 : 3);
+  if (swim) { ctx.strokeStyle = 'rgba(200,240,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 5, 8, 0, 7); ctx.stroke(); }
+  // 새싹 끝이 가속과 몸통보다 늦게 따라온다.
+  ctx.translate(0, 0.5); ctx.rotate(-0.21 * lean + 0.23 * Math.sin(t * 4 - 0.4) + land * 0.6);
   ctx.fillStyle = '#7fd36a'; ctx.beginPath(); ctx.ellipse(2, -2, 3, 1.6, -0.5, 0, 7); ctx.fill(); ctx.fillRect(0, -2, 1, 3);
-  if (p.cling) { ctx.fillStyle = '#8fd16a'; ctx.fillRect(4, 10, 3, 3); }
-  if (p.inWater) { ctx.strokeStyle = 'rgba(200,240,255,.7)'; ctx.beginPath(); ctx.arc(0, 5, 8, 0, 7); ctx.stroke(); }
   ctx.restore();
 }
 
