@@ -45,3 +45,24 @@ npm run world     # node tools/build-world.mjs
 3. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
 4. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
+
+<!-- local-model:begin -->
+## 로컬 모델에 맡겨 볼 일
+
+새 PC에서 Muse Glimmer 30B나 Qwen4-35B-A3B 같은 로컬 모델로 작업할 때 이 목록에서 고른다. 두 모델은 글과 이미지를 읽고 글만 쓴다. 이 저장소에서 돌려 본 기록은 아직 없으니(2026-12-29) 한 번에 한 가지만 맡기고, 위 규칙과 검사로 결과를 확인한다.
+
+- `web/js/physics.js`의 벽 차기·대시·이단 점프가 이어질 때의 경계 시험을 `tests/physics.test.mjs`에 추가
+- `web/js/worldspec.js`의 방 66개 연결에서 한쪽만 이어진 문과 능력 문 표시가 빠진 곳 찾기
+- `tests/reach.test.mjs`가 실패할 때 출력에서 막힌 방과 필요한 능력을 정리하는 분석
+- `web/js/save.js`에서 예전 형식이나 깨진 저장값을 읽는 경우의 버그 찾기
+- `web/js/input.js`에서 키보드·터치·게임패드를 함께 누르다 하나만 뗄 때 입력이 남거나 끊기는 경우 점검
+- `web/js/actors.js`의 보스 6마리 상태 바뀜을 표로 정리하고 빠진 분기 찾기
+- `tools/solver.mjs`에서 같은 상태를 다시 계산하는 부분을 찾아 검사 시간 줄이기
+- 지도 화면과 지역 6곳 캡처를 읽고 글자가 안 보이거나 타일이 깨진 곳 찾기
+
+로컬 모델만으로 안 되는 일:
+
+- 실제 기기에서 끝까지 플레이해 난이도 확인
+- 효과음과 음악을 귀로 듣고 확인
+- 공개 배포
+<!-- local-model:end -->
