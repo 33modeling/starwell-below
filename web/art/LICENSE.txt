@@ -1,0 +1,26 @@
+별우물 아래 그림의 출처
+
+이 폴더의 그림은 아래 CC0(공개 도메인) 점그림을 자르고, 색을 다시 칠하고, 이어 붙여 만들었다.
+버섯, 고드름, 항아리, 물기둥 구멍, 불구멍, 바람 바퀴, 깜빡이 발판, 하트, 구슬, 열쇠, 별가루는 이 게임에 맞춰 점을 찍어 그렸다.
+만드는 코드와 원본: artwork-source/build.py, artwork-source/src/
+
+scene.webp  지역 여섯 곳의 배경, 바위, 발판, 장식
+  만든 이 ansimuz, CC0 1.0, https://opengameart.org/content/<묶음 이름>
+  1 뿌리 마을터   gothicvania-patreons-collection, sunnyland-forest, gothicvania-town
+  2 수정 동굴     warped-caves-pixel-art-pack, warped-super-grotto-escape-pack
+  3 잠긴 물길     underwater-diving-pack, warped-super-grotto-escape-pack
+  4 불씨 대장간   industrial-parallax-background, sunnyland-tall-forest-environment
+  5 바람 첨탑     gothicvania-patreons-collection, gothicvania-town
+  6 별 심장       gothicvania-patreons-collection, warped-super-grotto-escape-pack
+
+cast.webp  주인공, 적, 보스, 효과
+  만든 이 ansimuz, CC0 1.0
+    모아, 달팽이, 벌, 꽃, 별, 상자      sunnyland-forest
+    개구리, 매, 사라지는 연기, 반짝임, 보석   sunny-land-2d-pixel-art-pack
+    수정게, 긴다리뛰개, 문어           warped-caves-pixel-art-pack
+    물고기, 기뢰                       underwater-diving-pack
+    개미, 여치                         sunnyland-woods
+  Duelyst(Counterplay Games), CC0 1.0, https://github.com/open-duelyst/duelyst
+    수정 깨비, 불씨새, 불도마뱀, 종이학, 그림자, 별지기, 보스 여섯, 폭발·연기·불꽃·물보라 효과
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

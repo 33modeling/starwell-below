@@ -22,7 +22,8 @@
       <p class="sub">떨어진 별 조각을 쫓아 우물 아래로 내려간 흙인형 <b>모아</b>의 여행</p>
       <div class="menu">
         <button id="btn-continue" type="button" hidden>이어하기</button>
-        <button id="btn-new" type="button">새로 시작</button>
+        <button id="btn-new" type="button">새 여행</button>
+        <button id="btn-trial" type="button">별우물 시련</button>
         <button type="button" data-help>조작법</button>
       </div>
       <p id="save-info" class="small"></p>
@@ -35,7 +36,9 @@
         <button id="btn-map" type="button">지도 보기</button>
         <button id="btn-warp" type="button">마지막 별돌로 돌아가기</button>
         <button type="button" data-help>조작법</button>
-        <button id="btn-sound" type="button">소리: 켬</button>
+        <button id="btn-sound" type="button">소리 켬</button>
+        <button id="btn-music" type="button">배경음 켬</button>
+        <button id="btn-guide" type="button">길잡이 켬</button>
         <button id="btn-title" type="button">처음 화면으로</button>
       </div>
     </section>
@@ -43,16 +46,18 @@
     <section id="help" class="panel" hidden>
       <h2>조작법</h2>
       <ul class="keys">
-        <li><b>이동</b> ← → (A D) · 벽에 붙어 ↑ 오르기</li>
-        <li><b>점프</b> Z · 스페이스 · K (공중에서 한 번 더 = 이단 점프)</li>
-        <li><b>쏘기</b> X · J (↑ 누르면 위로)</li>
-        <li><b>대시</b> C · L · Shift</li>
-        <li><b>내려찍기</b> 공중에서 ↓</li>
-        <li><b>발판 아래로</b> ↓ + 점프</li>
-        <li><b>지도</b> M · Tab &nbsp; <b>멈춤</b> Esc · P</li>
-        <li><b>게임패드</b> A 점프 · X 쏘기 · B/RB 대시 · Y 지도 · Start 멈춤</li>
+        <li><b>이동</b> ← → · A D. 휴대폰은 왼쪽을 누른 채 민다</li>
+        <li><b>점프</b> Z · 스페이스 · K</li>
+        <li><b>쏘기</b> X · J · 마우스 왼쪽. 누르고 있으면 이어 쏜다. ↑ 와 함께 위로 쏜다</li>
+        <li><b>큰 별빛</b> 잠깐 쉬면 새싹이 빛난다. 다음 한 발이 네 배로 세고 방패를 깬다</li>
+        <li><b>밟기</b> 위에서 밟으면 튀어 오르고 다시 뛸 수 있다. 가시와 불은 밟지 않는다</li>
+        <li><b>대시</b> C · L · Shift · 마우스 오른쪽. 적과 탄을 지나간다</li>
+        <li><b>내려찍기</b> 공중에서 ↓. 옆의 적을 뒤집는다</li>
+        <li><b>벽 오르기</b> 벽 쪽으로 밀며 ↑. <b>발판 아래로</b> ↓ + 점프</li>
+        <li><b>별돌</b> 푸른 돌에 닿으면 기록하고 쉰다. ↑ 로 열어 힘을 끼우고 다른 별돌로 간다</li>
+        <li><b>지도</b> M · Tab, <b>멈춤</b> Esc · P. 게임패드도 된다</li>
       </ul>
-      <p class="small">별돌(푸른 돌)에 닿으면 기록하고 체력이 찹니다. 능력을 얻으면 막혔던 길이 열립니다.</p>
+      <p class="small">대시, 이단 점프, 헤엄, 내려찍기, 벽 오르기는 여행하며 하나씩 얻는다.</p>
       <div class="menu"><button id="btn-help-close" type="button">닫기</button></div>
     </section>
 
@@ -68,13 +73,8 @@
   </div>
 
   <div id="touch" aria-label="터치 단추">
-    <div class="pad">
-      <button type="button" data-key="up" aria-label="위">▲</button>
-      <button type="button" data-key="left" aria-label="왼쪽">◀</button>
-      <button type="button" data-key="right" aria-label="오른쪽">▶</button>
-      <button type="button" data-key="down" aria-label="아래">▼</button>
-    </div>
-    <div class="acts">
+    <div id="padzone" aria-label="이동 자리"><div id="ring"><i id="knob"></i></div></div>
+    <div id="acts">
       <button type="button" data-key="dash" aria-label="대시">대시</button>
       <button type="button" data-key="shoot" aria-label="쏘기">쏘기</button>
       <button type="button" data-key="jump" aria-label="점프">점프</button>

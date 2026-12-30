@@ -1,55 +1,51 @@
 # starwell-below 소프트웨어 설계
 
-별우물 아래 — 흙인형 모아의 메트로배니아 웹 게임(Canvas 2D, 방 66·능력 6·보스 6)
+별우물 아래 — 흙인형 모아의 메트로배니아 웹 게임(Canvas 2D, 방 66·능력 6·보스 6, 별우물 시련 18밤)
 
-브라우저 진입 파일은 `web/index.html`입니다.
-HTML에 선언된 로컬 스크립트 순서는 `web/js/main.js`입니다.
+`web/index.html`이 `web/js/main.js` 하나를 불러온다. 번들러가 없고 `web/`를 그대로 올린다.
 
-### 실행과 구성
+## 한 걸음의 흐름
 
-`web/index.html`, `web/js/main.js`, `package.json`, `tools/build.mjs`, `scripts/serve.mjs`, `tools/build-world.mjs`, `tools/debug-room.mjs`, `tools/solver.mjs`
+1. `input.js`가 키보드·마우스·터치·게임패드를 모아 `poll()`로 한 묶음을 낸다. 한 걸음 안에 눌렀다 뗀 것도 한 번 누른 것으로 남는다.
+2. `main.js`의 `tick()`이 `sim.step(g, inp)`를 부른다. 한 번이 1/60초다. 맞는 순간의 짧은 멈춤(`stop`)은 `main.js`에만 있다.
+3. `sim.js`는 화면·소리·저장을 모른다. 일어난 일을 `g.ev`에 쌓는다.
+4. `main.js`의 `ON` 표가 `g.ev`를 소리(`audio.js`)·효과(`fx.js`)·창(`ui.js`)·저장(`save.js`)으로 옮긴다.
+5. `draw()`가 480×272 판에 점그림을 1:1로 그리고, 보이는 만큼 잘라 정수 배로 화면에 옮긴다.
 
-### 모듈 연결
+## 모듈
 
-| 호출 또는 재노출 모듈 | 참조하는 로컬 모듈 |
+| 모듈 | 맡은 일 |
 |---|---|
-| `web/js/main.js` | `web/js/physics.js`, `web/js/world.js`, `web/js/worldspec.js`, `web/js/input.js`, `web/js/save.js`, `web/js/audio.js`, `web/js/actors.js`, `web/js/art.js` |
-| `scripts/serve.mjs` | `tests/e2e/server.mjs` |
-| `tools/build-world.mjs` | `web/js/worldspec.js`, `web/js/physics.js`, `tools/solver.mjs` |
-| `tools/debug-room.mjs` | `tools/solver.mjs` |
-| `tools/solver.mjs` | `web/js/physics.js`, `web/js/world.js` |
-| `web/js/actors.js` | `web/js/physics.js` |
+| `physics.js` | 몸 하나의 움직임. 게임과 `tools/solver.mjs`가 같은 `step`을 쓴다. 튐·바람·돌진 쉬는 시간은 `sim.js`가 밖에서 더한다 |
+| `sim.js` | 쏘기, 큰 별빛, 밟기, 돌진, 지형 장치 8가지, 별돌, 길잡이, 시련. `fork(g)`는 봇이 앞일을 돌려 보게 상태를 베낀다 |
+| `actors.js` | 적 19종(`FOES`, `stepFoe`)과 보스 6마리(`stepBoss`). 모든 공격은 예고(`tell`) 뒤에 나온다 |
+| `worldspec.js` → `tools/build-world.mjs` → `data/rooms.js` | 지도·문·방 특징 → 방 만들기와 도달 검사 → 방 타일·적·장치 |
+| `art.js` | 상태에서 장을 고르고(`heroPose`, `foePose`, `bossPose`) 그린다. 그림이 없으면 도형으로 그린다 |
+| `scene.js` | 그림 읽기, 먼 풍경 겹, 바위와 장식, 빛 |
+| `artwork-source/build.py` → `web/art/*.webp`, `data/art-map.js` | 원본 점그림 → 묶음 두 장과 좌표표 |
 
-### 코드에서 찾을 수 있는 동작
+## 저장
 
-| 구현 위치 | 함수 또는 타입 |
+| localStorage 키 | 내용 |
 |---|---|
-| `web/js/main.js` | `doorCells`, `loadRoom`, `addReward`, `retile`, `markBroken` |
-| `tools/build-world.mjs` | `rng`, `abstractProgress`, `makeRoom`, `gateHere`, `checkRoom` |
-| `tools/solver.mjs` | `macrosFor`, `inputAt`, `snapshot`, `classify`, `RoomSolver` |
-| `web/js/actors.js` | `makeEnemy`, `updateEnemy`, `makeBoss`, `aim`, `updateBoss` |
+| `starwell-below-save-v1` | 여행. 2026-11 첫 판의 형식에 `dust own worn fails stars retry kills seen`이 더해졌다. 없는 칸은 읽을 때 기본값으로 채운다 |
+| `starwell-below-trial-v1` | 시련의 가장 좋은 판, 오늘의 시련 30일치, 하던 판(밤의 첫머리) |
+| `starwell-below-options-v1` | 소리, 배경음, 길잡이 |
 
-### 변경 검증
+## 균형
 
-프로젝트가 제공하는 명령은 `npm run build`, `npm test`, `npm run test:e2e`입니다.
-관련 검사는 `tests/physics.test.mjs`, `tests/reach.test.mjs`, `tests/world.test.mjs`에서 확인할 수 있습니다.
+`tools/bots.mjs`로 화면 없이 잰 값이다(2026-12-30, 봇마다 100판). 가만히는 아무 단추도 누르지 않고, 아무거나는 단추를 마구 누르며, 잘하는 봇은 0.5초 앞을 돌려 보고 고른다.
 
-### 요청과 상태 변경
+| 시련 18밤 | 닿은 밤(평균) | 첫 지역 3밤 넘김 | 끝까지 | 점수(평균) |
+|---|---|---|---|---|
+| 가만히 | 1.0 | 0 | 0 | 0 |
+| 아무거나 | 2.1 | 0 | 0 | 397 |
+| 잘하는 | 17.3 | 97 | 76 | 17,398 |
 
-- `web/js/main.js` — 처리하는 이벤트는 `click`, `pointerdown`, `keydown`입니다.
+여행의 보스 1~6을 그 무렵 가진 능력으로 붙이면 잘하는 봇은 100판에 66·83·91·84·55·45판을 이기고, 가만히와 아무거나는 한 판도 이기지 못한다.
 
-### 구성요소 간 처리 흐름
+보스는 거듭 지면 한 번에 체력 8%, 빠르기 4%씩 다섯 번까지 순해진다. 시련은 한 밤이 38초(보스 75초)를 넘으면 별똥별이 떨어진다.
 
-- `web/js/main.js:133` · `pickup` → {`showMsg`, `toast`, `showEnding`, `burst`}
-- `web/js/main.js:160` · `stepPlay` → {`burst`, `markBroken`, `retile`, `hurt`}
-- `web/js/physics.js:106` · `step` → {`tileAt`, `wallSide`, `onPlatOnly`, `solidIn`}
-- `web/js/physics.js:64` · `breakFlood` → {`tileAt`, `setTile`}
+## 검사
 
-### 테스트로 고정한 동작
-
-- 바닥에 서면 땅에 닿은 상태가 되고 떨어지지 않는다 (`tests/physics.test.mjs`)
-- 점프 높이는 약 4칸(64~75px), 버튼을 일찍 떼면 낮게 뛴다 (`tests/physics.test.mjs`)
-- 지도 전체(66방)와 모든 물건에 닿는다 (`tests/reach.test.mjs`)
-- 능력·보스는 설계한 순서대로만 열린다(건너뛰기 없음) (`tests/reach.test.mjs`)
-
-검토 기준 커밋은 `28b4e95655f177c525873fcd14fdd209de36ccf9`입니다.
+`npm test`가 물리, 규칙, 움직임, 그림, 저장, 짧은 균형, 세계 자료, 도달 검사를 돌린다. `npm run test:e2e`는 브라우저로 시작·방 넘기기·보스·별돌·시련·터치·그림 없는 화면을 본다.

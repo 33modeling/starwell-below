@@ -120,12 +120,12 @@ export const FEATURES = {
 // 보스: 이름, 체력, 처치 보상
 export const BOSSES = [
   null,
-  { id: 1, name: '가시두꺼비 왕 투둑', hp: 22, reward: { kind: 'hp' }, color: '#6f9a3c' },
-  { id: 2, name: '수정박쥐 여왕 리엔', hp: 30, reward: { item: 'double' }, color: '#b99cff' },
-  { id: 3, name: '물뱀 무랑', hp: 38, reward: { item: 'pound' }, color: '#3fa6c9' },
-  { id: 4, name: '풀무 거인 가마', hp: 46, reward: { kind: 'hp' }, color: '#e0703a' },
-  { id: 5, name: '회오리매 시로', hp: 52, reward: { item: 'key' }, color: '#cfeee6' },
-  { id: 6, name: '검은 별 그림자', hp: 84, reward: { ending: true }, color: '#ffd86b' },
+  { id: 1, name: '가시두꺼비 왕 투둑', hp: 70, reward: { kind: 'hp' }, color: '#6f9a3c' },
+  { id: 2, name: '수정박쥐 여왕 리엔', hp: 105, reward: { item: 'double' }, color: '#b99cff' },
+  { id: 3, name: '물뱀 무랑', hp: 150, reward: { item: 'pound' }, color: '#3fa6c9' },
+  { id: 4, name: '풀무 거인 가마', hp: 250, reward: { kind: 'hp' }, color: '#e0703a' },
+  { id: 5, name: '회오리매 시로', hp: 255, reward: { item: 'key' }, color: '#cfeee6' },
+  { id: 6, name: '검은 별 그림자', hp: 360, reward: { ending: true }, color: '#ffd86b' },
 ];
 
 export const cellKey = (x, y) => `${x},${y}`;

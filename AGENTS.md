@@ -75,3 +75,12 @@ npm run world     # node tools/build-world.mjs
 - 효과음과 음악을 귀로 듣고 확인
 - 공개 배포
 <!-- local-model:end -->
+
+## 규칙과 그림의 자리
+
+- 규칙은 `web/js/sim.js`와 `web/js/actors.js`에만 둔다. 화면·소리·저장을 부르지 않고 `g.ev`에 알리면 `main.js`의 `ON` 표가 옮긴다. 봇과 시험이 같은 코드를 돌리기 때문이다.
+- `web/js/physics.js`의 `step`은 도달 검사기도 쓴다. 튐이나 바람은 `sim.js`에서 더한다. `step`을 바꾸면 `npm run world`와 `tests/reach.test.mjs`가 모두 통과해야 한다.
+- `web/js/data/rooms.js`는 `npm run world`가, `web/js/data/art-map.js`와 `web/art/*.webp`는 `python3 -I artwork-source/build.py`(Pillow·numpy)가 만든다. 원본은 `web/js/worldspec.js`와 `artwork-source/`다.
+- 그림은 점 하나가 놀이 화면(480×272)의 점 하나다. 크기를 바꾸지 않고, 새로 넣은 그림의 출처를 `web/art/LICENSE.txt`에 적는다. 그림이 없어도 놀 수 있게 `art.js`의 도형 그리기를 함께 고친다.
+- 새 창과 글자는 `web/js/ui.js`가 DOM으로 만든다. `web/index.html`은 허브가 배포할 때 뒤에 코드를 덧붙이므로 적게 고친다.
+- 적·보스·힘의 값을 바꾸면 `node tools/bots.mjs trial 100`과 `node tools/bots.mjs boss 100`으로 다시 재고 `docs/ARCHITECTURE.md`의 균형 표를 고친다.

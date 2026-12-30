@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../../web/', import.meta.url)));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8' };
 
 export async function startServer(port = 0) {
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://x');
       let p = decodeURIComponent(url.pathname);
+      if (p === '/favicon.ico') { res.writeHead(204); res.end(); return; } // 크롬이 스스로 찾는 탭 그림. 게임 파일이 아니다
       if (p.endsWith('/')) p += 'index.html';
       const file = normalize(join(ROOT, p));
       if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }

@@ -4,6 +4,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { LINKS, FEATURES, LAYOUT, MAP_W, MAP_H, zoneAt, cellKey, BOSSES, ZONES, GATE_NEED } from '../web/js/worldspec.js';
 import { COLS, ROWS } from '../web/js/physics.js';
+import { FOES } from '../web/js/actors.js';
 import { RoomSolver, ORDER } from './solver.mjs';
 
 const OUT = new URL('../web/js/data/rooms.js', import.meta.url);
@@ -74,8 +75,79 @@ function abstractProgress() {
 }
 const ARRIVE = abstractProgress();
 
+// 지역 입구에서 몇 방 떨어져 있는지. 가까운 방에는 첫 적만, 멀수록 새 적이 하나씩 늘어난다.
+const ENTRY = { 1: '2,3', 2: '0,4', 3: '4,6', 4: '9,6', 5: '9,2', 6: '7,0' };
+const DEPTH = new Map(), DEEP = {};
+for (const [z, id] of Object.entries(ENTRY)) {
+  const q = [id]; DEPTH.set(id, 0);
+  while (q.length) { const k = q.shift(), c = cells.get(k); for (const s of Object.keys(c.doors)) { const n = nb(c, s); if (cells.get(n).zone === Number(z) && !DEPTH.has(n)) { DEPTH.set(n, DEPTH.get(k) + 1); q.push(n); } } }
+  DEEP[z] = Math.max(...[...cells.values()].filter((c) => c.zone === Number(z)).map((c) => DEPTH.get(cellKey(c.x, c.y)) ?? 0));
+}
+// 지역마다 나오는 차례. 앞 지역 적도 가끔 섞는다.
+const USED = {}; // 지금까지 놓은 적의 수. 적은 것부터 놓아 고르게 섞는다
+const CAST = { 1: ['snail', 'frog', 'bee', 'plant'], 2: ['crab', 'jumper', 'crystal', 'bee'], 3: ['dart', 'octo', 'mine', 'crab'], 4: ['ant', 'ember', 'lizard', 'jumper'], 5: ['eagle', 'hopper', 'crane', 'ant'], 6: ['shade', 'keeper', 'eagle', 'lizard'] };
+
+// 손으로 짠 조각. 마지막 줄이 바닥(15번째 줄)이다.
+// . 빈칸  # 바위  - 한쪽 발판  ^ 가시  ~ 물 | m 튐버섯 g 물기둥 v 불기둥 u 바람 기둥 s 깜빡이는 발판 o 항아리 c 상자
+// e 땅에 사는 적  a 나는 적  t 붙박이 적  w 물에 사는 적
+const COMMON = [
+  ['...e....', '..####..', '.######.', '########'],
+  ['..e...', '######', '######'],
+  ['.....', '.....', '#^^^#'],
+  ['...-..', '......', '......', '#^^^^#'],
+  ['..e..', '-----', '.....', '.....', '.o.o.', '#####'],
+  ['.oo.', '-----'.slice(0, 4), '....', '....', '..e.', '####'],
+  ['..o...', '.###..', '.#####', '######'],
+];
+const CHUNKS = {
+  1: [
+    ['..c..', '.---.', '.....', '.....', '.....', '.....', 'm...e', '#####'],
+    ['...t..', '.####.', '######'],
+    ['..a...', '......', '......', '......', '.o..t.', '######'],
+    ['.oo..', '.---.', '.....', '.....', '.....', '.....', 'm...o', '#####'],
+    ['....a...', '........', '.--..--.', '........', '........', '........', '#^^##^^#'],
+  ],
+  2: [
+    ['...e...', '..###..', '#######'],
+    ['..a..', '.....', '.....', '-----', '.....', '.....', 'o...o', '#####'],
+    ['.e..e.', '######'],
+    ['....c.', '...###', '......', '.--...', '......', '.....o', '######'],
+    ['..a....', '.......', '.......', '#.....#', '#o...o#', '#######'],
+  ],
+  3: [
+    ['.e......', '........'.slice(0, 8), '##~~~~##', '##~~w~##', '##~~~~##'].map((r, i) => (i === 0 ? '........' : i === 1 ? '.e....o.' : r)),
+    ['...a...', '.......', '.......', '.......', '.......', 'g.....o', '#######'],
+    ['..oo...', '.----..', '.......', '.......', '.......', '......g', '#######'],
+    ['..c.....', '.----...', '........', '........', '........', '........', '##~~~~##', '##~w~~##', '##~~~~##'],
+    ['a......', '.......', '...e...', '..###..', '#######'],
+  ],
+  4: [
+    ['..oo...', '.----..', '.......', '.......', 'v..e..v', '#######'],
+    ['v...e..v', '########'],
+    ['.a...', '.....', '.....', '..v..', '#####'],
+    ['...c...', '..---..', '.......', '..-....', '.......', '....-..', '.......', '...v..v', '#######'],
+    ['....e...', '..v###..', '########'],
+  ],
+  5: [
+    ['...c..', '..----', '......', '......', '......', '......', '......', 'u....e', '######'],
+    ['.a....', '......', '..--..', '......', '......', '#^^^^#'],
+    ['....oo', '..----', '......', '......', '......', '......', 'u.....', '######'],
+    ['..e...', '.####.', '######'],
+    ['...a...', '.......', '.---...', '.......', '....e..', '#######'],
+  ],
+  6: [
+    ['.ssss.', '......', '......', '#^^^^#'],
+    ['...c...', '..sss..', '.......', '.......', 'sss....', '.......', '.......', '#######'],
+    ['..a..', '.....', '.....', '.....', 'o.e.o', '#####'],
+    ['...e...', '..###..', '#######'],
+    ['..ss..ss.', '.........', '.........', '#^^^#^^^#'],
+  ],
+};
+// 튀거나 떠오르는 장치·나는 적은 능력으로 여는 높은 길이 있는 방에 두지 않는다(건너뛰기 막기)
+const LIFT = /[mgusa]/;
+
 // 3) 방 하나 만들기
-function makeRoom(cell, seed) {
+function makeRoom(cell, seed, attempt = 0) {
   const R = rng(seed);
   const key = cellKey(cell.x, cell.y);
   const feat = FEATURES[key] || {};
@@ -141,8 +213,8 @@ function makeRoom(cell, seed) {
   if (feat.boss) {
     // 보스 방: 넓은 바닥과 양쪽 발판
     for (const [c0, c1] of [[5, 8], [21, 24]]) {
-      let ok = true; for (let c = c0; c <= c1; c++) if (used[c]) ok = false;
-      if (ok) for (let c = c0; c <= c1; c++) set(c, 10, '-');
+      let ok = !(cell.doors[c0 < 10 ? 'L' : 'R']?.high); for (let c = c0; c <= c1; c++) if (used[c]) ok = false; // 높은 문 옆에는 디딤판을 두지 않는다
+      if (ok) for (let c = c0; c <= c1; c++) set(c, 11, '-');
     }
     const c = used[14] ? (used[17] ? 11 : 17) : 14;
     reward = { c, r: 13 };
@@ -195,38 +267,63 @@ function makeRoom(cell, seed) {
     }
   }
   const inKeep = (c, r) => keep.some(([c0, c1, r0, r1]) => c >= c0 && c <= c1 && r >= r0 && r <= r1);
-  // 장식·지형
-  const quiet = feat.boss || feat.save || feat.start;
-  if (!quiet && R() < 0.55) { // 가시 구덩이
-    const p = free(3); if (p != null) { for (let c = p; c < p + 3; c++) set(c, 15, '^'); reserve(p - 1, p + 3); }
+  // 손으로 짠 조각을 빈 자리에 놓는다
+  const quiet = !!(feat.boss || feat.save || feat.start), gear = [], spots = [];
+  const locked = Object.entries(cell.doors).some(([s, d]) => d.type === 'd' || (d.type === 'w' && s === 'T')) || ['climb', 'double'].includes(feat.up?.nook);
+  const clear = (c0, w, top) => { for (let c = c0; c < c0 + w; c++) for (let r = top; r <= 14; r++) if (g[r][c] !== '.' || inKeep(c, r)) return false; return true; };
+  if (!feat.boss) {
+    const pool = [...CHUNKS[cell.zone], ...CHUNKS[cell.zone], ...COMMON].filter((k) => (!locked || !LIFT.test(k.join(''))) && (!quiet || !/[\^~etawvs]/.test(k.join(''))));
+    const want = feat.start ? 1 : Math.max(1, 3 - (attempt >> 6)), seen = new Set();
+    const sign = pool.filter((k) => /[~mgvus]/.test(k.join(''))); // 지역의 장치가 든 조각을 먼저 놓아 본다
+    for (let i = 0, n = 0; i < 40 && n < want && pool.length; i++) {
+      const k = i < 8 && !n && sign.length && !feat.start ? sign[Math.floor(R() * sign.length)] : pool[Math.floor(R() * pool.length)]; if (seen.has(k)) continue;
+      const w = k[0].length, h = k.length, c0 = free(w); if (c0 == null) continue;
+      if (!clear(c0, w, 16 - h)) continue;
+      seen.add(k); n++;
+      for (let j = 0; j < h; j++) for (let i2 = 0; i2 < w; i2++) {
+        const ch = k[j][i2], c = c0 + i2, r = 16 - h + j;
+        if ('.#-^~'.includes(ch)) set(c, r, ch);
+        else if (ch === 'w') { set(c, r, '~'); spots.push({ kind: 'wet', c, r }); } else if (ch === 'e') spots.push({ kind: 'ground', c, r }); else if (ch === 'a') spots.push({ kind: 'air', c, r }); else if (ch === 't') spots.push({ kind: 'fixed', c, r });
+        else if (ch === 's') { if (k[j][i2 - 1] !== 's') { let q = i2; while (k[j][q] === 's') q++; gear.push({ kind: 'blink', c, r, n: q - i2 }); } } else gear.push({ kind: { m: 'mush', g: 'geyser', v: 'vent', u: 'updraft', o: 'pot', c: 'chest' }[ch], c, r });
+      }
+      if (k.some((row) => row.includes('~'))) for (let c = c0; c < c0 + w; c++) if (g[15][c] === '~') set(c, 16, '#');
+      reserve(c0, c0 + w - 1); keep.push([c0 - 1, c0 + w, 16 - h, 14]);
+    }
   }
-  if (!quiet && R() < 0.5) { // 낮은 둔덕
-    const w = ri(R, 3, 5); const s0 = free(w);
-    if (s0 != null) { const h = R() < 0.5 ? 1 : 2; for (let c = s0; c < s0 + w; c++) for (let r = 15 - h; r <= 14; r++) set(c, r, '#'); reserve(s0, s0 + w - 1); }
+  // 남는 공중에는 발판과 항아리
+  if (!feat.boss && !locked) for (let i = 0, n = 0; i < 14 && n < 2; i++) {
+    const w = ri(R, 4, 5), r = R() < 0.6 ? 11 : 8, c0 = ri(R, 4, COLS - 5 - w); let ok = true;
+    for (let c = c0 - 1; c <= c0 + w; c++) for (let q = r - 3; q <= r + 2; q++) if (g[q][c] !== '.' || inKeep(c, q) || gear.some((o) => o.c >= c0 - 1 && o.c <= c0 + w && Math.abs(o.r - r) < 4)) ok = false;
+    if (!ok) continue;
+    for (let c = c0; c < c0 + w; c++) set(c, r, '-');
+    n++; if (R() < 0.6) gear.push({ kind: 'pot', c: c0 + ri(R, 1, w - 2), r: r - 1 });
   }
-  const nPlat = feat.boss ? 0 : ri(R, 1, 3);
-  for (let i = 0; i < nPlat; i++) {
-    const w = ri(R, 3, 5), r = ri(R, 9, 11), c0 = ri(R, 3, COLS - 4 - w);
-    let ok = true;
-    for (let c = c0 - 1; c <= c0 + w; c++) for (let rr = r - 3; rr <= r + 1; rr++) if (inKeep(c, rr) || (g[rr] && g[rr][c] !== '.' && rr < 15)) ok = false;
-    if (ok) for (let c = c0; c < c0 + w; c++) set(c, r, '-');
+  // 빈 벽 위쪽: 매달린 바위, 수정 동굴은 떨어지는 고드름
+  for (let i = 0; i < 3; i++) {
+    const c = ri(R, 4, COLS - 5), ice = cell.zone === 2 && !feat.boss && !feat.start;
+    if (feat.boss) break;
+    if (ice) { if (g[1][c] === '.' && g[0][c] === '#' && !inKeep(c, 2) && !gear.some((q) => q.kind === 'icicle' && Math.abs(q.c - c) < 4) && [2, 3, 4, 5].every((r) => g[r][c] === '.')) gear.push({ kind: 'icicle', c, r: 1 }); continue; }
+    const len = ri(R, 1, 3); let ok = true; for (let r = 1; r <= len + 2; r++) for (const q of [c - 1, c, c + 1]) if (inKeep(q, r) || g[r][q] !== '.') ok = false;
+    if (ok && R() < 0.45) for (let r = 1; r <= len; r++) set(c, r, '=');
   }
-  if (!feat.boss && R() < 0.5) { // 매달린 바위(장식)
-    const c = ri(R, 4, COLS - 5), len = ri(R, 1, 3);
-    let ok = true; for (let r = 1; r <= len + 2; r++) if (inKeep(c, r) || g[r][c] !== '.') ok = false;
-    if (ok) for (let r = 1; r <= len; r++) set(c, r, '=');
-  }
-  // 적
+  if (quiet && !feat.boss) for (let i = 0; i < 2; i++) { const c = free(1); if (c != null && g[14][c] === '.') { gear.push({ kind: 'pot', c, r: 14 }); reserve(c, c); } }
+  // 적: 지역 입구에서 멀어질수록 새 얼굴이 하나씩 늘고, 새 적은 처음에 혼자 나온다
   const enemies = [];
   if (!quiet) {
-    const n = ri(R, 1, 3);
-    const z = cell.zone;
-    for (let i = 0; i < n; i++) {
-      const roll = R();
-      if (roll < 0.45) { const c = ri(R, 5, 24); if (g[14][c] === '.' && g[15][c] === '#') enemies.push({ type: 'crawler', c, r: 14 }); }
-      else if (roll < 0.8) { const c = ri(R, 6, 23), r = ri(R, 4, 8); if (g[r][c] === '.') enemies.push({ type: 'flyer', c, r }); }
-      else if (z >= 2) { const c = ri(R, 6, 23); if (g[14][c] === '.' && g[15][c] === '#') enemies.push({ type: 'spitter', c, r: 14 }); }
-    }
+    const list = CAST[cell.zone], dep = DEPTH.get(key) ?? 0, t = Math.min(list.length, 1 + Math.round(dep / Math.max(1, DEEP[cell.zone]) * (list.length - 1) + 0.1)), fresh = list[t - 1];
+    const n = Math.min(4, 1 + Math.floor(dep / 2) + (R() < 0.4 ? 1 : 0)), kindOf = (id) => FOES[id].kind;
+    const spot = (kind) => { // 표시한 자리를 먼저 쓰고 없으면 빈 바닥이나 하늘에서 고른다
+      const m = spots.findIndex((q) => q.kind === kind); if (m >= 0) return spots.splice(m, 1)[0];
+      if (kind === 'wet') return null;
+      for (let i = 0; i < 40; i++) { const c = ri(R, 6, COLS - 7); if (kind === 'air') { const r = ri(R, 4, 8); if (g[r][c] === '.' && g[r + 1][c] === '.' && !inKeep(c, r)) return { c, r }; } else { let r = 14; while (r > 5 && g[r][c] !== '.') r--; if (g[r][c] === '.' && g[r + 1][c] === '#' && g[r][c - 1] === '.' && g[r][c + 1] === '.' && !enemies.some((e) => Math.abs(e.c - c) < 3) && !gear.some((q) => q.kind !== 'icicle' && Math.abs(q.c - c) < 2)) return { c, r }; } }
+      return null;
+    };
+    const okFoe = (id) => cell.zone === 6 || !(locked && (kindOf(id) === 'air' || id === 'snail')); // 마지막 지역은 모든 능력을 갖고 들어온다
+    const put = (id) => { if (!okFoe(id)) return false; const q = spot(kindOf(id)); if (!q) return false; enemies.push({ type: id, c: q.c, r: q.r }); return true; };
+    const water = spots.some((q) => q.kind === 'wet'); if (water) { put(ARRIVE.get(key)?.has('swim') ? 'fish' : 'dart'); }
+    const rare = (ids) => ids.map((id) => [id, (USED[id] || 0) + enemies.filter((e) => e.type === id).length * 2 + R() * 0.9]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
+    if (!put(fresh)) rare(list.slice(0, t)).some(put);
+    for (let i = enemies.length; i < n; i++) rare(list.slice(0, t).filter((id) => kindOf(id) !== 'wet')).some(put);
   }
   return {
     id: key, x: cell.x, y: cell.y, zone: cell.zone, doors,
@@ -235,7 +332,7 @@ function makeRoom(cell, seed) {
     ...(cell.doors.T && cell.doors.T.type === 'b' ? { bossDoor: cell.doors.T.boss } : {}),
     ...(cell.doors.L && cell.doors.L.type === 'b' ? { bossDoor: cell.doors.L.boss } : {}),
     ...(cell.doors.R && cell.doors.R.type === 'b' ? { bossDoor: cell.doors.R.boss } : {}),
-    save, items, enemies,
+    save, items, enemies, ...(gear.length ? { gear } : {}),
     tiles: g.map((r) => r.join('')).join(''),
   };
 }
@@ -312,23 +409,23 @@ export function checkRoom(def, arrive) {
 
 export function debugMake(key, attempt) {
   const cell = cells.get(key);
-  return makeRoom(cell, (cell.x * 7919 + cell.y * 104729 + attempt * 31337) >>> 0);
+  return makeRoom(cell, (cell.x * 7919 + cell.y * 104729 + attempt * 31337) >>> 0, attempt);
 }
 
 export function buildAll(log = () => {}) {
   const rooms = [];
   for (const [key, cell] of cells) {
     let best = null;
-    for (let attempt = 0; attempt < 80; attempt++) {
+    for (let attempt = 0; attempt < 260; attempt++) {
       const seed = (cell.x * 7919 + cell.y * 104729 + attempt * 31337) >>> 0;
-      const def = makeRoom(cell, seed);
-      if (!def) { if (attempt === 79) log(`${key} 자리 없음`); continue; }
+      const def = makeRoom(cell, seed, attempt);
+      if (!def) { if (attempt === 259) log(`${key} 자리 없음`); continue; }
       const pr = checkRoom(def, ARRIVE.get(key));
       if (!pr.length) { best = def; log(`${key} ok (시도 ${attempt + 1})`); break; }
-      if (attempt === 79) log(`${key} 실패: ${pr.slice(0, 4).join(' / ')}`);
+      if (attempt === 259) log(`${key} 실패: ${pr.slice(0, 4).join(' / ')}`);
     }
     if (!best) throw new Error('방을 만들지 못함: ' + key);
-    rooms.push(best);
+    rooms.push(best); for (const e of best.enemies) USED[e.type] = (USED[e.type] || 0) + 1;
   }
   rooms.sort((a, b) => a.y - b.y || a.x - b.x);
   return rooms;

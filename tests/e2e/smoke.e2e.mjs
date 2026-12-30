@@ -144,14 +144,18 @@ for (const [w, h] of [[390, 844], [844, 390], [320, 640]]) {
       await chk('플레이');
       if (w === 844) await page.screenshot({ path: SHOTS + 'mobile-landscape.png' });
       if (w === 390) await page.screenshot({ path: SHOTS + 'mobile-portrait.png' });
-      // 터치 단추로 오른쪽 걷기
-      const x0 = (await peek(page)).x;
-      const box = await page.locator('[data-key=right]').boundingBox();
-      const cdp = await page.context().newCDPSession(page);
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
+      // 왼쪽 자리를 누른 채 옆으로 밀면 걷고, 두 손가락이면 걸으며 뛴다
+      const x0 = (await peek(page)).x, mid = async (sel) => { const b = await page.locator(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+      const at = await mid('#ring'), jump = await mid('[data-key=jump]'), cdp = await page.context().newCDPSession(page), touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+      await touch('touchStart', [{ ...at, id: 1 }]); await touch('touchMove', [{ x: at.x + 34, y: at.y, id: 1 }]);
       await page.evaluate(() => window.__STARWELL__.advance(30));
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      assert.ok((await peek(page)).x > x0 + 20, '터치로 이동');
+      assert.ok((await peek(page)).x > x0 + 20, '밀어서 이동');
+      await touch('touchStart', [{ x: at.x + 34, y: at.y, id: 1 }, { ...jump, id: 2 }]); await page.evaluate(() => window.__STARWELL__.advance(6));
+      const air = await peek(page); assert.ok(!air.onGround && air.vx > 30, '걸으며 뛰기');
+      await touch('touchEnd', []); await page.evaluate(() => window.__STARWELL__.advance(40));
+      // 단추가 놀이 칸의 주인공을 덮지 않는다
+      const cover = await page.evaluate(() => { const v = window.__STARWELL__.view, g = window.__STARWELL__.game(), c = document.getElementById('game').getBoundingClientRect(), s = c.width / v.w, x = c.left + (g.p.x + 5 - v.x) * s, y = c.top + (g.p.y + 11 + Math.round((v.h - 272) * 0.42)) * s; return [...document.querySelectorAll('#ring, #acts button')].filter((e) => { const r = e.getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; }).length; });
+      assert.equal(cover, 0, '단추가 주인공을 덮음');
       await page.tap('#btn-pause-touch');
       await chk('멈춤');
       assert.deepEqual(errors, []);
@@ -191,5 +195,54 @@ test('보스 6마리가 모두 움직이고 오류 없이 10초를 버틴다, �
     await page.keyboard.down('KeyM'); await adv(page, 2); await page.keyboard.up('KeyM'); await adv(page, 2);
     await page.screenshot({ path: SHOTS + 'map-full.png' });
     assert.deepEqual(errors, []);
+  } finally { await browser.close(); await srv.close(); }
+});
+
+test('별돌에서 힘을 배우고 끼운다, 처음 만난 적을 한 번 알려 준다', { timeout: 120000 }, async (t) => {
+  const browser = await launch();
+  if (!browser) { t.skip('Playwright 없음'); return; }
+  const srv = await startServer(0);
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage(), errors = watchErrors(page);
+    await page.goto(srv.url + '?manual=1'); await page.waitForFunction(() => window.__STARWELL__?.scene === 'title');
+    await page.click('#btn-new'); await adv(page, 20); await page.evaluate(() => { window.__STARWELL__.sim().S.dust = 70; });
+    assert.ok(await page.isVisible('#btn-stone')); await page.keyboard.press('ArrowUp'); await adv(page, 2);
+    assert.equal(await page.evaluate(() => window.__STARWELL__.scene), 'stone'); await page.click('#stone .row >> nth=0'); await page.click('#btn-stone-close');
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('starwell-below-save-v1'))); assert.deepEqual(st.worn, ['fork']); assert.equal(st.dust, 10);
+    await adv(page, 2); await page.keyboard.press('KeyX'); await adv(page, 1); assert.equal(await page.evaluate(() => window.__STARWELL__.game().shots.length), 3);
+    await page.evaluate(() => window.__STARWELL__.teleport('3,3', 'L')); await adv(page, 2); const seen = await page.evaluate(() => window.__STARWELL__.sim().S.seen); assert.ok(seen.length >= 1); assert.ok(await page.isVisible('#say'));
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); await srv.close(); }
+});
+
+test('별우물 시련: 시작 → 힘 고르기 → 새로고침 뒤 이어하기 → 지기 → 다시 하기', { timeout: 120000 }, async (t) => {
+  const browser = await launch();
+  if (!browser) { t.skip('Playwright 없음'); return; }
+  const srv = await startServer(0);
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })).newPage(), errors = watchErrors(page), scene = () => page.evaluate(() => window.__STARWELL__.scene);
+    const skip = () => page.evaluate(() => { const w = window.__STARWELL__, g = w.sim(); g.tr.wave = 9; g.tr.rest = 0; g.G.foes = []; g.G.spawns = []; w.advance(3); });
+    await page.goto(srv.url + '?manual=1&touch=1'); await page.waitForFunction(() => window.__STARWELL__?.scene === 'title');
+    await page.tap('#btn-trial'); await page.tap('#btn-trial-new'); await adv(page, 20); assert.equal(await scene(), 'play'); await skip(); assert.equal(await scene(), 'pick');
+    assert.equal(await page.locator('#pick .card').count(), 3); await page.waitForTimeout(450); await page.tap('#pick .card >> nth=1'); await adv(page, 5); assert.equal(await page.evaluate(() => window.__STARWELL__.sim().tr.night), 1);
+    const kept = await page.evaluate(() => window.__STARWELL__.sim().tr.pw);
+    await page.reload(); await page.waitForFunction(() => window.__STARWELL__?.scene === 'title'); await page.tap('#btn-trial'); await page.tap('#btn-trial-run'); await adv(page, 5);
+    assert.deepEqual(await page.evaluate(() => [window.__STARWELL__.sim().tr.night, window.__STARWELL__.sim().tr.pw]), [1, kept]);
+    await page.evaluate(() => { const g = window.__STARWELL__.sim(); g.G.hp = 1; }); for (let i = 0; i < 80 && (await scene()) !== 'over'; i++) await adv(page, 60);
+    assert.equal(await scene(), 'over'); assert.ok(await page.isVisible('#over')); const rec = await page.evaluate(() => JSON.parse(localStorage.getItem('starwell-below-trial-v1'))); assert.equal(rec.run, null); assert.ok(rec.best.score > 0);
+    for (let i = 0; i < 10; i++) { await page.tap('#btn-over-again'); await adv(page, 3); assert.equal(await scene(), 'play'); await page.evaluate(() => { const g = window.__STARWELL__.sim(); g.scene = 'dead'; g.k = 0.01; window.__STARWELL__.advance(2); }); assert.equal(await scene(), 'over'); }
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); await srv.close(); }
+});
+
+test('그림을 하나도 못 받아도 시작하고 놀 수 있다', { timeout: 120000 }, async (t) => {
+  const browser = await launch();
+  if (!browser) { t.skip('Playwright 없음'); return; }
+  const srv = await startServer(0);
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 960, height: 600 } })).newPage(), wrong = []; page.on('pageerror', (e) => wrong.push(String(e)));
+    await page.route('**/*.webp*', (r) => r.abort()); await page.goto(srv.url + '?manual=1'); await page.waitForFunction(() => window.__STARWELL__?.scene === 'title'); await page.click('#btn-new'); await adv(page, 20);
+    await hold(page, 'ArrowRight', 60); assert.ok((await peek(page)).x > 30); await page.evaluate(() => window.__STARWELL__.teleport('4,2', 'L')); await hold(page, 'ArrowRight', 50); assert.ok((await peek(page)).boss.locked);
+    const ink = await page.evaluate(() => { const c = document.getElementById('game'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 4000) s.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`); return s.size; }); assert.ok(ink > 6, `색 ${ink}가지`); assert.deepEqual(wrong, []);
   } finally { await browser.close(); await srv.close(); }
 });

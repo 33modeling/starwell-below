@@ -32,7 +32,8 @@ export function buildTiles(def, ctx = {}) {
     }
     tiles[i] = t;
   }
-  if (ctx.broken) for (const k of ctx.broken) { const [c, r] = k.split(',').map(Number); tiles[r * COLS + c] = TILE.EMPTY; }
+  // 옛 저장의 자리가 지금 방에서도 부술 수 있는 칸일 때만 비운다
+  if (ctx.broken) for (const k of ctx.broken) { const [c, r] = k.split(',').map(Number), t = tiles[r * COLS + c]; if (t === TILE.CRACK || t === TILE.ICE || t === TILE.FLOORCRACK) tiles[r * COLS + c] = TILE.EMPTY; }
   return tiles;
 }
 
