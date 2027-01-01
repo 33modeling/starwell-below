@@ -1,98 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 850" width="940" height="850" role="img" aria-labelledby="title description">
-<title id="title">starwell-below · 코드 구조</title>
-<desc id="description">web/index.html · web/js/main.js · web/js/art.js · tick</desc>
-<rect width="940" height="850" rx="12" fill="#f5f8fa"/>
-<path d="M24 69H916" stroke="#b8cbd4"/>
-<text x="25" y="42" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="23" font-weight="700" text-anchor="start" fill="#0f2e41">starwell-below</text>
-<text x="915" y="41" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="500" text-anchor="end" fill="#3c5869">Git  /  90fd4c2816</text>
-<rect x="24" y="117" width="342" height="56" rx="7" fill="#152f45" stroke="#152f45"/>
-<text x="38" y="140" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">index.html</text>
-<text x="38" y="162" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#c4e2ea">web/</text>
-<text x="354" y="141" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#b0eadf">HTML</text>
-<path d="M366 145 H397 M397 112 V178" stroke="#386581" stroke-width="2" fill="none"/>
-<circle cx="397" cy="145" r="3.5" fill="#386581"/>
-<path d="M397 112H516" stroke="#386581" stroke-width="1.8"/><path d="M514 107l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="103" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">스타일 적용</text>
-<rect x="526" y="84" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="107" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">style.css</text>
-<text x="540" y="129" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/</text>
-<text x="904" y="108" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">CSS</text>
-<path d="M397 178H516" stroke="#386581" stroke-width="1.8"/><path d="M514 173l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="169" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">불러옴</text>
-<rect x="526" y="150" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="173" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">main.js</text>
-<text x="540" y="195" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/</text>
-<text x="904" y="174" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">JS</text>
-<path d="M24 220H916" stroke="#cedae0" stroke-dasharray="3 5"/>
-<rect x="24" y="300" width="342" height="56" rx="7" fill="#152f45" stroke="#152f45"/>
-<text x="38" y="323" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">main.js</text>
-<text x="38" y="345" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#c4e2ea">web/js/</text>
-<text x="354" y="324" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#b0eadf">JS</text>
-<path d="M366 328 H397 M397 262 V394" stroke="#386581" stroke-width="2" fill="none"/>
-<circle cx="397" cy="328" r="3.5" fill="#386581"/>
-<path d="M397 262H516" stroke="#386581" stroke-width="1.8"/><path d="M514 257l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="253" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">가져옴</text>
-<rect x="526" y="234" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="257" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">world.js</text>
-<text x="540" y="279" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/</text>
-<text x="904" y="258" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">JS</text>
-<path d="M397 328H516" stroke="#386581" stroke-width="1.8"/><path d="M514 323l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="319" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">가져옴</text>
-<rect x="526" y="300" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="323" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">actors.js</text>
-<text x="540" y="345" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/</text>
-<text x="904" y="324" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">JS</text>
-<path d="M397 394H516" stroke="#386581" stroke-width="1.8"/><path d="M514 389l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="385" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">가져옴</text>
-<rect x="526" y="366" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="389" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">art.js</text>
-<text x="540" y="411" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/</text>
-<text x="904" y="390" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">JS</text>
-<path d="M24 436H916" stroke="#cedae0" stroke-dasharray="3 5"/>
-<rect x="24" y="483" width="342" height="56" rx="7" fill="#152f45" stroke="#152f45"/>
-<text x="38" y="506" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">art.js</text>
-<text x="38" y="528" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#c4e2ea">web/js/</text>
-<text x="354" y="507" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#b0eadf">JS</text>
-<path d="M366 511 H397 M397 478 V544" stroke="#386581" stroke-width="2" fill="none"/>
-<circle cx="397" cy="511" r="3.5" fill="#386581"/>
-<path d="M397 478H516" stroke="#386581" stroke-width="1.8"/><path d="M514 473l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="469" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">가져옴</text>
-<rect x="526" y="450" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="473" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">physics.js</text>
-<text x="540" y="495" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/</text>
-<text x="904" y="474" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">JS</text>
-<path d="M397 544H516" stroke="#386581" stroke-width="1.8"/><path d="M514 539l10 5-10 5Z" fill="#386581"/>
-<text x="457" y="535" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#386581">가져옴</text>
-<rect x="526" y="516" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="539" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">worldspec.js</text>
-<text x="540" y="561" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/</text>
-<text x="904" y="540" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">JS</text>
-<path d="M24 586H916" stroke="#cedae0" stroke-dasharray="3 5"/>
-<rect x="24" y="666" width="342" height="56" rx="7" fill="#0d5357" stroke="#0d5357"/>
-<text x="38" y="689" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">tick()</text>
-<text x="38" y="711" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#c4e2ea">web/js/main.js</text>
-<text x="354" y="690" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#b0eadf">FN</text>
-<path d="M366 694 H397 M397 628 V760" stroke="#0b7774" stroke-width="2" fill="none"/>
-<circle cx="397" cy="694" r="3.5" fill="#0b7774"/>
-<path d="M397 628H516" stroke="#0b7774" stroke-width="1.8"/><path d="M514 623l10 5-10 5Z" fill="#0b7774"/>
-<text x="457" y="619" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#0b7774">호출식</text>
-<rect x="526" y="600" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="623" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">openPause()</text>
-<text x="540" y="645" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/main.js</text>
-<text x="904" y="624" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">FN</text>
-<path d="M397 694H516" stroke="#0b7774" stroke-width="1.8"/><path d="M514 689l10 5-10 5Z" fill="#0b7774"/>
-<text x="457" y="685" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#0b7774">호출식</text>
-<rect x="526" y="666" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="689" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">stepPlay()</text>
-<text x="540" y="711" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/main.js</text>
-<text x="904" y="690" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">FN</text>
-<path d="M397 760H516" stroke="#0b7774" stroke-width="1.8"/><path d="M514 755l10 5-10 5Z" fill="#0b7774"/>
-<text x="457" y="751" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#0b7774">호출식</text>
-<rect x="526" y="732" width="390" height="56" rx="7" fill="#ffffff" stroke="#adbfcc"/>
-<text x="540" y="755" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#14364a">respawnAtSave()</text>
-<text x="540" y="777" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="500" text-anchor="start" fill="#466274">web/js/main.js</text>
-<text x="904" y="756" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#12625c">FN</text>
-<path d="M24 802H916" stroke="#b8cbd4"/>
-<text x="24" y="831" font-family="DejaVu Sans,Noto Sans CJK KR,sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#3e5968">주요 경로 발췌  ·  화살표는 각 행에 적힌 관계를 나타냅니다.</text>
-<text x="915" y="831" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="500" text-anchor="end" fill="#3e5968">33modeling</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="787" viewBox="0 0 960 787" role="img" aria-labelledby="title desc">
+<title id="title">starwell-below · 모듈과 참조 경로</title>
+<desc id="desc">index.html 스타일 · L9 → style.css | index.html 불러옴 · L84 → main.js | main.js 가져옴 · L3 → world.js | main.js 가져옴 · L5 → sim.js | main.js 가져옴 · L6 → actors.js | sim.js 가져옴 · L4 → physics.js | sim.js 가져옴 · L5 → world.js | sim.js 가져옴 · L6 → worldspec.js | tick() 호출 · L222 → menu() | tick() 호출 · L224 → pause() | tick() 호출 · L225 → openMap()</desc>
+<rect width="960" height="787" fill="#f7fafc"/>
+<text x="25" y="104" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112b41">참조 경로</text>
+<text x="934" y="104" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="400" text-anchor="end" fill="#435d70">index.html   /   main.js   /   sim.js</text>
+<path d="M265 157h85" fill="none" stroke="#006858" stroke-width="2" stroke-linejoin="round"/>
+<path d="M348 152l8 5-8 5Z" fill="#006858" stroke="#006858" stroke-width="1" stroke-linejoin="round"/>
+<text x="312" y="145" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#006858">불러옴</text>
+<text x="312" y="178" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="400" text-anchor="middle" fill="#435d70">L84</text>
+<g><title>web/index.html</title>
+<rect x="24" y="120" width="241" height="71" rx="10" fill="#006858" stroke="#006858"/>
+<text x="39" y="148" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">index.html</text>
+<text x="39" y="172" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#f4f8ff">페이지  ·  web</text>
+</g>
+<path d="M37 191V251H53" fill="none" stroke="#006858" stroke-width="2" stroke-linejoin="round"/>
+<path d="M49 246l7 5-7 5Z" fill="#006858" stroke="#006858" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/style.css</title>
+<rect x="58" y="206" width="207" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="58" y="216" width="4" height="70" rx="2" fill="#006858" stroke="none"/>
+<text x="73" y="228" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#006858">스타일 · L9</text>
+<text x="73" y="256" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">style.css</text>
+<text x="73" y="280" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">스타일  ·  web</text>
+</g>
+<path d="M600 157h85" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M683 152l8 5-8 5Z" fill="#1557a2" stroke="#1557a2" stroke-width="1" stroke-linejoin="round"/>
+<text x="647" y="145" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1557a2">가져옴</text>
+<text x="647" y="178" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="14" font-weight="400" text-anchor="middle" fill="#435d70">L5</text>
+<g><title>web/js/main.js</title>
+<rect x="359" y="120" width="241" height="71" rx="10" fill="#1557a2" stroke="#1557a2"/>
+<text x="374" y="148" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">main.js</text>
+<text x="374" y="172" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#f4f8ff">clamp  ·  web/js</text>
+</g>
+<path d="M372 191V251H388" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M384 246l7 5-7 5Z" fill="#1557a2" stroke="#1557a2" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/world.js</title>
+<rect x="393" y="206" width="207" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="393" y="216" width="4" height="70" rx="2" fill="#1557a2" stroke="none"/>
+<text x="408" y="228" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1557a2">가져옴 · L3</text>
+<text x="408" y="256" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">world.js</text>
+<text x="408" y="280" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">neighbor…  web/js</text>
+</g>
+<path d="M372 251V352H388" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M384 347l7 5-7 5Z" fill="#1557a2" stroke="#1557a2" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/actors.js</title>
+<rect x="393" y="307" width="207" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="393" y="317" width="4" height="70" rx="2" fill="#1557a2" stroke="none"/>
+<text x="408" y="329" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1557a2">가져옴 · L6</text>
+<text x="408" y="357" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">actors.js</text>
+<text x="408" y="381" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">clamp  ·  web/js</text>
+</g>
+<g><title>web/js/sim.js</title>
+<rect x="694" y="120" width="241" height="71" rx="10" fill="#1557a2" stroke="#1557a2"/>
+<text x="709" y="148" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#ffffff">sim.js</text>
+<text x="709" y="172" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#f4f8ff">clamp  ·  web/js</text>
+</g>
+<path d="M707 191V251H723" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M719 246l7 5-7 5Z" fill="#1557a2" stroke="#1557a2" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/physics.js</title>
+<rect x="728" y="206" width="207" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="728" y="216" width="4" height="70" rx="2" fill="#1557a2" stroke="none"/>
+<text x="743" y="228" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1557a2">가져옴 · L4</text>
+<text x="743" y="256" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">physics.js</text>
+<text x="743" y="280" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">물리 계산… web/js</text>
+</g>
+<path d="M707 251V352H723" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M719 347l7 5-7 5Z" fill="#1557a2" stroke="#1557a2" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/world.js</title>
+<rect x="728" y="307" width="207" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="728" y="317" width="4" height="70" rx="2" fill="#1557a2" stroke="none"/>
+<text x="743" y="329" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1557a2">가져옴 · L5</text>
+<text x="743" y="357" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">world.js</text>
+<text x="743" y="381" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">neighbor…  web/js</text>
+</g>
+<path d="M707 352V453H723" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M719 448l7 5-7 5Z" fill="#1557a2" stroke="#1557a2" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/worldspec.js</title>
+<rect x="728" y="408" width="207" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="728" y="418" width="4" height="70" rx="2" fill="#1557a2" stroke="none"/>
+<text x="743" y="430" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1557a2">가져옴 · L6</text>
+<text x="743" y="458" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">worldspec.js</text>
+<text x="743" y="482" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">cellKey  ·  web/js</text>
+</g>
+<path d="M24 510H936" fill="none" stroke="#c7d6e0" stroke-width="1" stroke-linejoin="round"/>
+<text x="25" y="540" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112b41">함수 호출</text>
+<text x="934" y="540" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="400" text-anchor="end" fill="#435d70">web/js/main.js</text>
+<g><title>web/js/main.js · tick</title>
+<rect x="215" y="556" width="530" height="71" rx="10" fill="#63449b" stroke="#63449b"/>
+<text x="230" y="584" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">tick()</text>
+<text x="230" y="608" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#f4f8ff">web/js/main.js:217</text>
+</g>
+<path d="M480 627V644H172V656" fill="none" stroke="#63449b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M167 654l5 8 5-8Z" fill="#63449b" stroke="#63449b" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/main.js · menu</title>
+<rect x="24" y="664" width="296" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="24" y="674" width="4" height="70" rx="2" fill="#63449b" stroke="none"/>
+<text x="39" y="686" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#63449b">호출 · L222</text>
+<text x="307" y="686" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#435d70">FN</text>
+<text x="39" y="714" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="19" font-weight="700" text-anchor="start" fill="#112b41">menu()</text>
+<text x="39" y="738" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">web/js/main.js:240</text>
+</g>
+<path d="M480 627V644H480V656" fill="none" stroke="#63449b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M475 654l5 8 5-8Z" fill="#63449b" stroke="#63449b" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/main.js · pause</title>
+<rect x="332" y="664" width="296" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="332" y="674" width="4" height="70" rx="2" fill="#63449b" stroke="none"/>
+<text x="347" y="686" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#63449b">호출 · L224</text>
+<text x="615" y="686" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#435d70">FN</text>
+<text x="347" y="714" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="19" font-weight="700" text-anchor="start" fill="#112b41">pause()</text>
+<text x="347" y="738" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">web/js/main.js:284</text>
+</g>
+<path d="M480 627V644H788V656" fill="none" stroke="#63449b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M783 654l5 8 5-8Z" fill="#63449b" stroke="#63449b" stroke-width="1" stroke-linejoin="round"/>
+<g><title>web/js/main.js · openMap</title>
+<rect x="640" y="664" width="296" height="90" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="640" y="674" width="4" height="70" rx="2" fill="#63449b" stroke="none"/>
+<text x="655" y="686" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#63449b">호출 · L225</text>
+<text x="923" y="686" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="13" font-weight="700" text-anchor="end" fill="#435d70">FN</text>
+<text x="655" y="714" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="19" font-weight="700" text-anchor="start" fill="#112b41">openMap()</text>
+<text x="655" y="738" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">web/js/main.js:289</text>
+</g>
+<rect x="0" y="0" width="960" height="67" rx="0" fill="#112b41" stroke="none"/>
+<rect x="23" y="19" width="5" height="29" rx="2" fill="#4bd6c7" stroke="none"/>
+<text x="42" y="42" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="23" font-weight="700" text-anchor="start" fill="#ffffff">starwell-below</text>
+<text x="935" y="41" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ddf7f4">모듈과 참조 경로</text>
+<path d="M24 772H936" fill="none" stroke="#c7d6e0" stroke-width="1" stroke-linejoin="round"/>
 </svg>

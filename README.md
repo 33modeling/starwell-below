@@ -14,36 +14,37 @@
 - Canvas 2D 점그림(CC0, 출처 [web/art/LICENSE.txt](web/art/LICENSE.txt)), 소리는 코드로 만든다. 키보드·마우스·터치·게임패드, 저장은 localStorage
 
 <!-- code-structure:begin -->
-## 코드 구조
+## 아키텍처
 
 [**데이터 흐름 · 변경 영향 · 테스트 · 유지보수 보기 →**](./docs/code-atlas.md)
 
-![starwell-below · 코드 구조](./docs/code-structure.svg)
+![starwell-below · 아키텍처](./docs/code-structure.svg)
 
-[원본 SVG](./docs/code-structure.svg) · [분석 기준 `90fd4c2816`](https://github.com/33modeling/starwell-below/tree/90fd4c2816ad6987c45e94e74c71f02419962621)
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `c2ed6bbb43`](https://github.com/33modeling/starwell-below/tree/c2ed6bbb439a884930fbc5803fb42e84a0bf0296)
 
 <details>
 <summary>그림에 표시한 경로와 근거</summary>
 
-- [`web/index.html`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/index.html)
-  - [L9](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/index.html#L9) 스타일 적용 → [`web/style.css`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/style.css)
-  - [L84](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/index.html#L84) 불러옴 → [`web/js/main.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js)
-- [`web/js/main.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js)
-  - [L3](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L3) 가져옴 → [`web/js/world.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/world.js)
-  - [L8](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L8) 가져옴 → [`web/js/actors.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/actors.js)
-  - [L9](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L9) 가져옴 → [`web/js/art.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/art.js)
-- [`web/js/art.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/art.js)
-  - [L2](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/art.js#L2) 가져옴 → [`web/js/physics.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/physics.js)
-  - [L3](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/art.js#L3) 가져옴 → [`web/js/worldspec.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/worldspec.js)
-- [`web/js/main.js:413`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L413) · [`tick`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L413)
-  - [L417](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L417) 호출식 → [`openPause`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L464)
-  - [L419](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L419) 호출식 → [`stepPlay`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L160)
-  - [L427](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L427) 호출식 → [`respawnAtSave`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/main.js#L125)
+- [`web/index.html`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/index.html)
+  - [L9](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/index.html#L9) 스타일 적용 → [`web/style.css`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/style.css)
+  - [L84](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/index.html#L84) 불러옴 → [`web/js/main.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js)
+- [`web/js/main.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js)
+  - [L3](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L3) 가져옴 → [`web/js/world.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/world.js)
+  - [L5](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L5) 가져옴 → [`web/js/sim.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js)
+  - [L6](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L6) 가져옴 → [`web/js/actors.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/actors.js)
+- [`web/js/sim.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js)
+  - [L4](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js#L4) 가져옴 → [`web/js/physics.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/physics.js)
+  - [L5](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js#L5) 가져옴 → [`web/js/world.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/world.js)
+  - [L6](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js#L6) 가져옴 → [`web/js/worldspec.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/worldspec.js)
+- [`web/js/main.js:217`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L217) · [`tick`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L217)
+  - [L222](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L222) 호출식 → [`menu`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L240)
+  - [L224](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L224) 호출식 → [`pause`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L284)
+  - [L225](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L225) 호출식 → [`openMap`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/main.js#L289)
 
 같이 읽을 테스트
 
-- [`tests/world.test.mjs:5`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/tests/world.test.mjs#L5) → [`web/js/world.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/world.js)
-- [`tests/reach.test.mjs:6`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/tests/reach.test.mjs#L6) → [`web/js/world.js`](https://github.com/33modeling/starwell-below/blob/90fd4c2816ad6987c45e94e74c71f02419962621/web/js/world.js)
+- [`tests/art.test.mjs:32`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/tests/art.test.mjs#L32) → [`web/js/sim.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js)
+- [`tests/save.test.mjs:5`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/tests/save.test.mjs#L5) → [`web/js/sim.js`](https://github.com/33modeling/starwell-below/blob/c2ed6bbb439a884930fbc5803fb42e84a0bf0296/web/js/sim.js)
 
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
 
